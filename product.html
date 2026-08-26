@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wireless Headphones - TechVault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #4a4a4a;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+
+        .cart-icon {
+            background: #1a1a1a;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Product Detail Section */
+        .product-detail {
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f8f8;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .thumbnail {
+            height: 120px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            background: #f8f8f8;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #1a1a1a;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-title-main {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .product-rating-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .stars {
+            color: #ffa500;
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .price-section {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .original-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 1rem;
+        }
+
+        .savings {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Color Selection */
+        .color-selection {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .selection-label {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid #e5e5e5;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .color-option:hover,
+        .color-option.active {
+            border-color: #1a1a1a;
+            transform: scale(1.1);
+        }
+
+        .color-option.black { background: #1a1a1a; }
+        .color-option.silver { background: #c0c0c0; }
+        .color-option.blue { background: #4a90e2; }
+        .color-option.red { background: #e74c3c; }
+
+        /* Features */
+        .features-section {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Actions */
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: white;
+            border: none;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #f8f8f8;
+        }
+
+        .quantity-value {
+            padding: 0 1.5rem;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #333;
+            transform: translateY(-1px);
+        }
+
+        .buy-now-btn {
+            background: white;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .buy-now-btn:hover {
+            background: #f8f8f8;
+        }
+
+        /* Shipping Info */
+        .shipping-info {
+            background: #f8f8f8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .shipping-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .shipping-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Specifications */
+        .specifications-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .spec-card {
+            background: #f8f8f8;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .spec-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 0.9rem;
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #666;
+        }
+
+        .spec-value {
+            font-weight: 600;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .review-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .review-content {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .product-title-main {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TechVault</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="cart-icon">Cart (0)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="index.html#products">Products</a> / <a href="#">Audio</a> / Premium Wireless Headphones
+    </div>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <!-- Image Gallery -->
+        <div class="image-gallery">
+            <div class="main-image">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=800&fit=crop" alt="Premium Wireless Headphones" id="mainImage">
+            </div>
+            <div class="thumbnail-gallery">
+                <div class="thumbnail active" onclick="changeImage('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=800&fit=crop', this)">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop" alt="View 1">
+                </div>
+                <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&h=800&fit=crop', this)">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200&h=200&fit=crop" alt="View 2">
+                </div>
+                <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&h=800&fit=crop', this)">
+                    <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200&h=200&fit=crop" alt="View 3">
+                </div>
+                <div class="thumbnail" onclick="changeImage('https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=800&h=800&fit=crop', this)">
+                    <img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=200&h=200&fit=crop" alt="View 4">
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info-section">
+            <div class="product-category">Premium Audio</div>
+            <h1 class="product-title-main">Premium Wireless Headphones</h1>
+            
+            <div class="product-rating-section">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.8 out of 5 (2,143 reviews)</span>
+            </div>
+
+            <div class="price-section">
+                <span class="current-price">$349.99</span>
+                <span class="original-price">$499.99</span>
+                <span class="savings">Save $150</span>
+            </div>
+
+            <p class="product-description">
+                Experience audiophile-grade sound quality with our Premium Wireless Headphones. 
+                Featuring advanced active noise cancellation, premium drivers, and up to 30 hours 
+                of battery life, these headphones deliver an unparalleled listening experience. 
+                The ergonomic design ensures all-day comfort, while the studio-quality sound 
+                brings your music to life with exceptional clarity and depth.
+            </p>
+
+            <div class="color-selection">
+                <div class="selection-label">Color</div>
+                <div class="color-options">
+                    <div class="color-option black active" title="Midnight Black"></div>
+                    <div class="color-option silver" title="Space Silver"></div>
+                    <div class="color-option blue" title="Ocean Blue"></div>
+                    <div class="color-option red" title="Crimson Red"></div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="selection-label">Key Features</div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🔇</span>
+                        <span>Active Noise Cancellation</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔋</span>
+                        <span>30-Hour Battery Life</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎵</span>
+                        <span>Hi-Res Audio Certified</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎤</span>
+                        <span>Built-in Microphone</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📱</span>
+                        <span>Bluetooth 5.3</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔄</span>
+                        <span>Multi-Device Pairing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                    <span class="quantity-value" id="quantity">1</span>
+                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+                <button class="buy-now-btn">Buy Now</button>
+            </div>
+
+            <div class="shipping-info">
+                <div class="shipping-item">
+                    <span>🚚</span>
+                    <span><strong>Free Shipping</strong> on orders over $50</span>
+                </div>
+                <div class="shipping-item">
+                    <span>↩️</span>
+                    <span><strong>30-Day Returns</strong> with full refund</span>
+                </div>
+                <div class="shipping-item">
+                    <span>✅</span>
+                    <span><strong>2-Year Warranty</strong> included</span>
+                </div>
+                <div class="shipping-item">
+                    <span>📦</span>
+                    <span><strong>In Stock</strong> - Ships within 24 hours</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="specifications-section">
+        <h2 class="section-title">Technical Specifications</h2>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h3 class="spec-title">Audio</h3>
+                <ul class="spec-list">
+                    <li>
+                        <span class="spec-label">Driver Size</span>
+                        <span class="spec-value">40mm Dynamic</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Frequency Response</span>
+                        <span class="spec-value">20Hz - 40kHz</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Impedance</span>
+                        <span class="spec-value">32 Ohms</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Sensitivity</span>
+                        <span class="spec-value">110 dB</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h3 class="spec-title">Connectivity</h3>
+                <ul class="spec-list">
+                    <li>
+                        <span class="spec-label">Bluetooth Version</span>
+                        <span class="spec-value">5.3</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Wireless Range</span>
+                        <span class="spec-value">10 meters / 33 feet</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Codecs Supported</span>
+                        <span class="spec-value">AAC, aptX HD, LDAC</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Multi-Point</span>
+                        <span class="spec-value">Yes (2 devices)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h3 class="spec-title">Battery & Charging</h3>
+                <ul class="spec-list">
+                    <li>
+                        <span class="spec-label">Battery Life (ANC On)</span>
+                        <span class="spec-value">30 hours</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Battery Life (ANC Off)</span>
+                        <span class="spec-value">40 hours</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Charging Time</span>
+                        <span class="spec-value">2.5 hours</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Quick Charge</span>
+                        <span class="spec-value">10 min = 5 hours</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="spec-card">
+                <h3 class="spec-title">Physical</h3>
+                <ul class="spec-list">
+                    <li>
+                        <span class="spec-label">Weight</span>
+                        <span class="spec-value">250g / 8.8oz</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Materials</span>
+                        <span class="spec-value">Aluminum, Leather</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">Foldable</span>
+                        <span class="spec-value">Yes</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">In the Box</span>
+                        <span class="spec-value">Headphones, Case, Cable</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section">
+        <h2 class="section-title">Customer Reviews</h2>
+        
+        <div class="review-card">
+            <div class="review-header">
+                <div>
+                    <div class="reviewer-name">Sarah Johnson</div>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <div class="review-date">March 15, 2026</div>
+            </div>
+            <div class="review-content">
+                Amazing sound quality and the noise cancellation is incredible! I use these for work calls 
+                and music, and they perform excellently in both scenarios. The battery life is exactly as 
+                advertised, and they're surprisingly comfortable for long wear sessions.
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <div>
+                    <div class="reviewer-name">Michael Chen</div>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <div class="review-date">March 10, 2026</div>
+            </div>
+            <div class="review-content">
+                Best headphones I've owned. The build quality is premium, and the sound is crystal clear 
+                with deep bass. The ANC works great on flights. Worth every penny!
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+                <div>
+                    <div class="reviewer-name">Emily Rodriguez</div>
+                    <span class="stars">★★★★☆</span>
+                </div>
+                <div class="review-date">March 5, 2026</div>
+            </div>
+            <div class="review-content">
+                Great headphones overall. Sound quality is excellent and they're very comfortable. 
+                Only minor complaint is they could be slightly lighter, but that's a small trade-off 
+                for the premium build quality.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TechVault</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Warranty Information</a></li>
+                    <li><a href="#">Track Your Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Product Registration</a></li>
+                    <li><a href="#">Technical Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TechVault. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Image gallery functionality
+        function changeImage(newSrc, thumbnail) {
+            document.getElementById('mainImage').src = newSrc;
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+
+        // Color selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Quantity controls
+        let quantity = 1;
+
+        function increaseQuantity() {
+            if (quantity < 10) {
+                quantity++;
+                document.getElementById('quantity').textContent = quantity;
+            }
+        }
+
+        function decreaseQuantity() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantity').textContent = quantity;
+            }
+        }
+
+        // Add to cart
+        function addToCart() {
+            const btn = document.querySelector('.add-to-cart-btn');
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Added to Cart!';
+            btn.style.background = '#2e7d32';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '#1a1a1a';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
